@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Share</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Шапка сайта -->
+    <header>
+      <div class="header-top">
+        <h1 class="site-name">Share</h1>
+        <div class="header-actions">
+          <select id="citySelect">
+            <option value="almaty">Алматы</option>
+            <option value="astana">Астана</option>
+            <option value="shymkent">Шымкент</option>
+          </select>
+          <input type="text" id="searchInput" placeholder="Поиск товаров..." />
+          <button id="cartButton">
+            <img src="images/korzina.png" /> Корзина (<span id="cartCount"
+              >0</span
+            >)
+          </button>
+          <button onclick="showAbout()">About Us</button>
+        </div>
+      </div>
+
+      <!-- Категории -->
+      <nav class="category-nav">
+        <button onclick="showCategory('furniture')">Мебель</button>
+        <button onclick="showCategory('electronics')">Техника</button>
+        <button onclick="showCategory('food')">Еда</button>
+        <button onclick="showCategory('clothes')">Одежда</button>
+        <button onclick="showCategory('cosmetics')">Косметика</button>
+        <button onclick="showCategory('all')">Все</button>
+
+        <!-- Фильтры -->
+        <select id="sortFilter" onchange="applyFilter()">
+          <option value="none">Сортировка</option>
+          <option value="priceAsc">Цена: от дешёвых к дорогим</option>
+          <option value="priceDesc">Цена: от дорогих к дешёвым</option>
+          <option value="expiration">Ближайший срок (только еда)</option>
+        </select>
+      </nav>
+    </header>
+
+    <main>
+      <!-- About Us -->
+      <section id="aboutUs" class="about-section" style="display: none">
+        <div class="about-container">
+          <!-- Заголовок -->
+          <h2 class="about-title">О платформе Share</h2>
+          <p class="about-intro">
+            Share – умная платформа для уценённых товаров. Покупатели экономят,
+            магазины продают остатки, общество меньше тратит ресурсы.
+          </p>
+
+          <!-- Блоки с преимуществами -->
+          <div class="about-cards">
+            <div class="card">
+              <div class="card-icon" style="background: #1f7a8c">🛒</div>
+              <h3>Для покупателей</h3>
+              <p>Доступ к качественным товарам по сниженной цене.</p>
+            </div>
+            <div class="card">
+              <div class="card-icon" style="background: #ff7f50">🏪</div>
+              <h3>Для магазинов</h3>
+              <p>
+                Продажа неликвидных товаров, снижение расходов, рост имиджа.
+              </p>
+            </div>
+            <div class="card">
+              <div class="card-icon" style="background: #4caf50">🌍</div>
+              <h3>Для общества</h3>
+              <p>
+                Снижение пищевых и товарных отходов, устойчивое потребление.
+              </p>
+            </div>
+          </div>
+
+          <!-- Текстовый блок для подробностей -->
+          <div class="about-text">
+            <p>
+              Современная торговля ежегодно генерирует огромные объёмы
+              неликвидных товаров: годные к употреблению продукты, косметика,
+              одежда и бытовая химия, которые не удалось продать по полной цене.
+              В отсутствие альтернатив большая их часть утилизируется. Так, в
+              мире треть готовой еды просто выбрасывается, а из-за пищевых
+              отходов образуется порядка 8–9% парниковых газов ￼. Масштаб
+              текстильных отходов также колоссален – около 92 миллионов тонн
+              одежды ежегодно становятся мусором ￼. В Казахстане официальной
+              статистики нет, но эксперты полагают, что потери продуктов могут
+              достигать 40% ￼. Покупатели же теряют возможность купить хорошие
+              товары дешевле: они не видят «скрытые» распродажи магазинов, не
+              зная, что уценённые товары вообще существуют. Магазины – наоборот
+              – несут убытки и тратят ресурсы на утилизацию годных, но уценённых
+              товаров. При этом законодательство РК уже узаконило понятия
+              «уценённый товар» и «распродажа» ￼, что открывает возможность
+              легально монетизировать эти остатки. Share закрывает этот пробел,
+              создав удобную платформу для всех участников рынка. Решение:
+              платформа Share Share – это онлайн-маркетплейс, объединяющий
+              ассортимент множества магазинов по четырём ключевым категориям:
+              продукты питания, косметика, одежда, бытовая химия. Команда Share
+              вручную формирует и обновляет каталоги уценённых товаров,
+              подтверждая их состояние и причину скидки (повреждённая упаковка,
+              короткий срок годности, незначительный брак и т.д.). Сайт
+              предоставит покупателям удобный поиск и фильтры по категории,
+              цене, бренду и типу дефекта. Для каждого товара будет указано,
+              почему он уценён, и прилагаются фотографии. Оформление заказа –
+              стандартное интернет-магазинное: корзина, онлайн-оплата и (или)
+              опция самовывоза.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer id="footer" class="footer">
+        <div class="footer-content">
+          <div class="footer-left">
+            <h3>Share</h3>
+            <p>Платформа уценённых товаров Казахстана</p>
+          </div>
+          <div class="footer-links">
+            <a href="#" onclick="showAbout()">О нас</a>
+            <a href="#">Контакты</a>
+            <a href="#">Политика конфиденциальности</a>
+          </div>
+          <div class="footer-socials">
+            <a href="#"><img src="images/facebook.avif" alt="Facebook" /></a>
+            <a href="#"><img src="images/instagram.avif" alt="Instagram" /></a>
+            <a href="#"
+              ><img class="tg" src="images/youtube.avif" alt="YouTube"
+            /></a>
+          </div>
+        </div>
+        <p class="footer-bottom">© 2025 Share. Все права защищены.</p>
+      </footer>
+
+      <!-- Сетка товаров -->
+      <section class="products-grid" id="productList">
+        <!-- Товары добавляются через JS -->
+      </section>
+    </main>
+
+    <!-- Корзина -->
+    <aside class="cart" id="cart">
+      <h2>Корзина</h2>
+      <ul id="cartItems"></ul>
+      <p class="total">Итого: <span id="cartTotal">0</span> ₽</p>
+      <button id="checkoutButton">Оплатить</button>
+      <button id="closeCart">Закрыть</button>
+    </aside>
+
+    <!-- Модальное окно регистрации -->
+    <div id="registerModal" class="modal">
+      <div class="modal-content modal-register">
+        <h2>Регистрация</h2>
+        <p>Пожалуйста, заполните форму, чтобы продолжить оплату.</p>
+        <input type="text" id="username" placeholder="Имя" />
+        <input type="email" id="email" placeholder="Email" />
+        <button id="registerBtn">Зарегистрироваться</button>
+        <button id="closeRegister" class="close-btn">✖</button>
+      </div>
+    </div>
+
+    <!-- Всплывающее окно оплаты -->
+    <div id="paymentModal" class="modal">
+      <div class="modal-content payment-success">
+        <p id="paymentMessage">Оплата прошла успешно!</p>
+        <button id="confirmPayment">Подтвердить</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
